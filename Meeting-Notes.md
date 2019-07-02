@@ -49,3 +49,13 @@
     + [GPU & fan](https://www.pcspecialist.co.uk/computers/intel-sff-gaming/)
 - Raspberry Pi probably not powerful enough for jupyterhub
     + [kidig/rpi-jupyter-lab](https://github.com/kidig/rpi-jupyter-lab) "slow at best" but nice proof-of-concept
+
+# 2 Jul 2019
+
+- User options
+    + copy conjuring and modify `custom/` in-placce
+    + fork conjuring, `git rm -rf custom/`, `git sumbodule add <repo> custom`
+- copy into `/media/*/conjuring/download` if exists
+- still TODO
+    + need more documentation
+    + add persistent home folders
