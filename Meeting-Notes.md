@@ -7,10 +7,14 @@
     + Daniel Arribas-Bel
     + Steffen Zschaler
 - Documents
-    + [project board](https://github.com/casperdcl/conjuring/projects/1) - to fill in
-    + [issues](https://github.com/casperdcl/conjuring/issues)
-    + [readme](https://github.com/casperdcl/conjuring)
+    + [project board][project-1] - to fill in
+    + [issues]
+    + [readme]
     + [Conjuring Personas](https://docs.google.com/document/d/18d8Gxonc_txNhsKqxS8v4OMpkrlfnioBiyeloVOg3_w/edit#)
+
+[project-1]: https://github.com/casperdcl/conjuring/projects/1
+[issues]: https://github.com/casperdcl/conjuring/issues
+[readme]: https://github.com/casperdcl/conjuring
 
 ----
 
@@ -52,10 +56,27 @@
 
 # 2 Jul 2019
 
+- Time: 1:30h (scheduled) to 3h (incl. breaks/research)
+- Attending ([Hangouts](https://hangouts.google.com/call/qAMWoF0yVt-z21Q8lG2hAEEI))
+    + Casper da Costa-Luis
+    + Jonathan Reades
+    + Steffen Zschaler
+- Documents
+    + [project board][project-1] - to fill in
+    + [issues]
+    + [readme]
+
+----
+
 - User options
-    + copy conjuring and modify `custom/` in-placce
-    + fork conjuring, `git rm -rf custom/`, `git sumbodule add <repo> custom`
-- copy into `/media/*/conjuring/download` if exists
-- still TODO
-    + need more documentation
-    + add persistent home folders
+    + simplest: copy conjuring and modify `custom/` in-place
+    + advanced: fork conjuring, `git rm -rf custom/`, `git sumbodule add <repo> custom`
+    + anything in-between
+- copy user directories (and config?) into `/media/*/conjuring/download` if exists
+- must have all config in current or subdirectory due to docker context
+
+## TODO
+- Jon: test pre-alpha version
+- Jon: organise next meeting
+- Casper/everyone: more documentation
+- Casper: add persistent home folders
