@@ -56,7 +56,7 @@
 
 # 2 Jul 2019
 
-- Time: 1:30h (scheduled) to 3h (incl. breaks/research)
+- Time: 1:15h
 - Attending ([Hangouts](https://hangouts.google.com/call/qAMWoF0yVt-z21Q8lG2hAEEI))
     + Casper da Costa-Luis
     + Jonathan Reades
