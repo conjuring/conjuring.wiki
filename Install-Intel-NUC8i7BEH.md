@@ -7,7 +7,14 @@ It's likely that (apart from needing a different BIOS update file) the steps wou
 - Create bootable USB Ubuntu stick (search https://tutorials.ubuntu.com for "bootable")
   + it seems easiest to use the latest Ubuntu desktop LTS version (not server, core, or other distributions of Linux). Yes, ~3GB of bloat.
 - Insert USB stick into NUC and press `F10` on start-up to select stick
-- Install Ubuntu
+- Install Ubuntu (non-default options listed below)
+  + UK keyboard layout
+  + Minimal install (without extra apps) but with proprietary/non-free drivers
+  + Custom partitions
+    * 500MB: EFI System
+    * 32GB: swap
+    * the rest: ext4, mounted on `/`
+  + Location London
 - Install [Docker CE](https://docs.docker.com/install/)
 - `sudo apt-get install docker-compose`
   + or use https://github.com/docker/compose/releases
