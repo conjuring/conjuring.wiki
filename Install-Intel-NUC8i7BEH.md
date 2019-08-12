@@ -6,19 +6,19 @@ It's likely that (apart from needing a different BIOS update file) that these st
 
 - Install the [NUC8i7BEH BIOS update](https://downloadcenter.intel.com/download/28951/BIOS-Update-BECFL357-86A-?product=126140)
 - Press `F2` during boot to configure the BIOS to enable USB booting
-  + Enable UEFI, legacy, and USB boot; disable secure boot
+    + Enable UEFI, legacy, and USB boot; disable secure boot
 - Use a different computer to create a bootable USB Ubuntu drive
-  + Search https://tutorials.ubuntu.com for "bootable"
-  + It seems easiest to use the latest Ubuntu desktop LTS version (not server, core, or other distributions of Linux)... yes, ~3GB of bloat
+    + Search https://tutorials.ubuntu.com for "bootable"
+    + It seems easiest to use the latest Ubuntu desktop LTS version (not server, core, or other distributions of Linux)... yes, ~3GB of bloat
 - Insert the USB drive into the NUC and press `F10` on boot to select the drive
 - Install Ubuntu (non-default options listed below)
-  + UK keyboard layout
-  + Minimal install (without extra apps) but with proprietary/non-free drivers
-  + Custom partitions
-    * 500MB: EFI System
-    * 32GB: swap (good idea to pick a size equal to the amount of RAM or 32GB; whichever is smaller)
-    * the rest: ext4, mounted on `/`
-  + Location London
+    + UK keyboard layout
+    + Minimal install (without extra apps) but with proprietary/non-free drivers
+    + Custom partitions
+        * 500MB: EFI System
+        * 32GB: swap (good idea to pick a size equal to the amount of RAM or 32GB; whichever is smaller)
+        * the rest: ext4, mounted on `/`
+    + Location London
 
 # Install Conjuring
 
@@ -33,14 +33,14 @@ Should work on any Linux platform. Untested on Mac and Win.
 
 ### WiFi Hotspot
 - [Create a WiFi hotspot](https://askubuntu.com/questions/318973/how-do-i-create-a-wifi-hotspot-sharing-wireless-internet-connection-single-adap)
-  + `Settings` > `Wi-Fi` > `(settings icon)` > `Turn On Wi-Fi Hotspot...`
-  + Rename to `Hotspot` and edit the password
-    * Run (in a terminal) `nm-connection-editor`
-  + Give network details to people to connect to
-  + Find the NUC's IP address using `ifconfig | grep -A2 ^w` (could also `| sed -nr 's/.*inet (\S+).*/\1/p'`)
-  + Once connected, tell people to type the above address followed by `:8989` into their browsers (e.g. `10.42.0.1:8989`)
+    + `Settings` > `Wi-Fi` > `(settings icon)` > `Turn On Wi-Fi Hotspot...`
+    + Rename to `Hotspot` and edit the password
+        * Run (in a terminal) `nm-connection-editor`
+    + Give network details to people to connect to
+    + Find the NUC's IP address using `ifconfig | grep -A2 ^w` (could also `| sed -nr 's/.*inet (\S+).*/\1/p'`)
+    + Once connected, tell people to type the above address followed by `:8989` into their browsers (e.g. `10.42.0.1:8989`)
 
-The NUC itself and all clients need to be on the same network. This means that the NUC doesn't have to act as a WiFi hotspot if there's a pre-existing WiFi network which everyone can connect to.
+The NUC itself and all clients need to be on the same network. This means that the NUC doesn't have to act as a Wi-Fi hotspot if there's a pre-existing Wi-Fi network which everyone can connect to.
 
 ### Enable auto-start on boot
 - Run `crontab -e` and add `@reboot cd /path/to/conjuring && ./autoboot.sh`
