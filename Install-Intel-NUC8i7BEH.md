@@ -19,21 +19,21 @@ It's likely that (apart from needing a different BIOS update file) the steps wou
 - `sudo apt-get install docker-compose net-tools`
 - Download and `cd` into the `conjuring` repository
 - customise if you want, then `docker-compose up --build -d`
-- Enable auto-start on boot
-  + Run `crontab -e` and add `@reboot cd /path/to/conjuring/ && bash autoboot.sh &`
 
 # Optional
-- Run `sudo visudo` and add the line `%sudo ALL=(ALL) NOPASSWD:ALL`
-- `sudo apt-get install git openssh-server make`
-- `Settings` > `Details` > `Users` > `Automatic Login`
 
 ## WiFi Hotspot
 - [Create a WiFi hotspot](https://askubuntu.com/questions/318973/how-do-i-create-a-wifi-hotspot-sharing-wireless-internet-connection-single-adap)
-  + Turn off the WiFi Hotspot
-  + Ensure other WiFi networks as set to **not** automatically connect
-  + Connect to hidden WiFi network "Hotspot"
+  + `Settings` > `Wi-Fi` > `(settings icon)` > `Turn On Wi-Fi Hotspot...`
+  + Rename to `Hotspot` and edit password: run (from terminal) `nm-connection-editor`
   + Give network details to people to connect to
-  + Find the NUC's IP address using `ifconfig | grep -A2 ^w | sed -nr 's/.*inet (\S+).*/\1/p'`
-  + Once connected, tell people to type type the above address followed by `:8989` into their browsers (e.g. `10.42.0.1:8989`)
+  + Find the NUC's IP address using `ifconfig | grep -A2 ^w` (could also `| sed -nr 's/.*inet (\S+).*/\1/p'`)
+  + Once connected, tell people to type the above address followed by `:8989` into their browsers (e.g. `10.42.0.1:8989`)
 
 The NUC itself and all clients need to be on the same network. This means that the NUC doesn't have to act as a WiFi hotspot if there's a pre-existing WiFi network which everyone can connect to.
+
+## Enable auto-start on boot
+- Run `crontab -e` and add `@reboot cd /path/to/conjuring && ./autoboot.sh`
+- Run `sudo visudo` and add the line `%sudo ALL=(ALL) NOPASSWD:ALL`
+- `sudo apt-get install git openssh-server make`
+- `Settings` > `Details` > `Users` > `Automatic Login`
