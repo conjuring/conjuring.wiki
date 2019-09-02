@@ -5,4 +5,5 @@ Ongoing work:
 Working documentation:
 
 - [Install `conjuring` on a modern NUC](Install-Intel-NUC8i7BEH)
-- [Meeting Notes](Meeting-Notes)
+
+[Meeting Notes](Meeting-Notes)
