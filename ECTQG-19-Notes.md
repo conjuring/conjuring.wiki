@@ -12,10 +12,11 @@ To personalise the build:
 - Place `jupyterhub_config.py` with [JupyterLab setting](https://jupyterlab.readthedocs.io/en/stable/user/jupyterhub.html) to launch the Lab by default
 - Place `materials` from [`ectqg-19`](https://github.com/rsbivand/ectqg19-workshop) on `custom/home_default`
 - Extensions seem to work, at least after turning (on one user only!) the experimental extension manager (under settings)
+- Specify an admin user by modifying the `jupyterhub_config.py` files in `custom/srv` to include the following line: `c.Authenticator.admin_users = {'admin'}`
 
 To do:
 
-- [ ] Add `admin` user to list of users with admin rights
+- [x] Add `admin` user to list of users with admin rights
 - [ ] Add full materials
 - [ ] Test on T1/NUC
 - [ ] Test several connections with GLi router
