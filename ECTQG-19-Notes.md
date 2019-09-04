@@ -13,6 +13,7 @@ To personalise the build:
 - Place `materials` from [`ectqg-19`](https://github.com/rsbivand/ectqg19-workshop) on `custom/home_default`
 - Extensions seem to work, at least after turning (on one user only!) the experimental extension manager (under settings)
 - Specify an admin user by modifying the `jupyterhub_config.py` files in `custom/srv` to include the following line: `c.Authenticator.admin_users = {'admin'}`
+- Note that you probably also want to specify Jupyter Lab by default with the following line in the config file: `c.Spawner.default_url = '/lab'`
 
 To do:
 
