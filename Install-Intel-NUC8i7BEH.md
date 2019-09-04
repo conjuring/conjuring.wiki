@@ -49,3 +49,44 @@ The NUC itself and all clients need to be on the same network. This means that t
 - `Settings` > `Details` > `Users` > `Automatic Login`
 
 Note that the `autoboot.sh` script will bring up `Hotspot` if available. To use a different (e.g. external) network name, modify the relevant line (`nmcli connection up Hotspot`) in `autoboot.sh`.
+
+# Example Steps
+
+Obtaining the Conjuring repo for a given presentation/workshop (in this case ECTQG 2019):
+
+```bash
+git clone https://github.com/darribas/conjuring.git conjuring.dani
+cd conjuring.dani/
+git checkout ectqg19
+```
+
+Obtaining the actual notebooks for this presentation/workshop:
+
+```bash
+cd custom/home_default/
+git init .
+git remote add -t \* -f origin https://github.com/rsbivand/ectqg19-workshop.git
+git checkout master 
+
+docker-compose up -d --build
+```
+
+#### Rebuilding to Capture Changes
+
+1. Delete all user dirs in custom/home
+   `sudo rm -rf ./custom/home/*`
+2. Repull from git into custom/home_default
+   `cd ./custom/home_default/ && git pull`
+3. When doing a refresh, we need to destroy the *final* container and image that were built in the previous run. So `conjuring.core` and `conjuring.base`normally don't need to be rebuilt (if you need do this then you'll need to run the commands below without `.latest`):
+   1. To kill the container:
+      `docker ps -aqf "name=conjuring" --format="{{.Image}} {{.Names}} {{.ID}}" | grep "conjuring.latest" | cut -d' ' -f3 | xargs docker rm -f`
+   2. To destroy the image:
+      `docker images --format="{{.Repository}} {{.Tag}} {{.ID}}" | grep "conjuring.latest" | cut -d' ' -f3 | xargs docker rmi`
+
+The more brutal way of doing this is:
+
+1. Remove all running containers: `docker rm -f $(docker ps -aq)`
+2. Remove all existing images: 
+   `docker image ls`
+   `docker image rm -f <image id>`
+3. `sudo rm -rf ./custom/home/*`
