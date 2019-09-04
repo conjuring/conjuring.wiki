@@ -24,17 +24,13 @@ pip install conjuring
 
 ## Workflow vision
 
-`conjuring` is designed as an integrated set of tools that will help you
-create a JupyterHub deployment on a small machine to be served locally. This
-means that you can develop a set of materials (e.g. tutorials for a workshop)
-and `conjuring` will help you deploy them to a small machine that you can use on
-a local network to serve to your workshop attendants.
+`conjuring` is designed as an integrated set of tools that will help you create a locally-served JupyterHub deployment. This means that you can develop a set of materials (e.g. tutorials for a workshop) and `conjuring` will help you deploy them to a machine that you can use on a local network for workshop participants or students.
 
 This means that it is not meant for:
 
-- Cloud deployments (ie. there is very little security enforced). For this use
+- Cloud deployments (i.e. there is very little security enforced); for this use
   case, you can check the integration of JupyterHub and Kubernetes.
-- Single user Jupyter servers. For a `docker` deployment of this, consider the
+- Single-user Jupyter servers. For a `docker` deployment of this, consider the
   `jupyter-stacks` project.
 
 ## Usage
@@ -43,13 +39,9 @@ Here is a typical use case for `conjuring`. You are working on materials for
 an upcoming workshop that will host about 20 to 30 users. The event will be
 short (e.g. 3h) so you do not want people to spend most of that time
 installing a complex Python stack. On top of that, it is not clear you and/or
-the attendants will have access to good internet connection. 
+the attendants will have access to a good internet connection. 
 
-In this context, `conjuring` will help you turn your materials into a
-ready-to-use JupyterHub deployment that you can launch and serve from a small
-machine through a local network. As an example, we have served `conjuring`
-deployments from Alleutia T1 micro-servers using an inexpensive travel router
-to up to 15 people more or less (depending on the demand your materials place
+In this context, `conjuring` will help you turn your materials into a ready-to-use JupyterHub deployment that you can launch and serve from a small machine through a local network (either existing or created on an ad-hoc basis from the server hardware). As an example, we have served `conjuring` deployments from Alleutia T1 micro-servers using an inexpensive travel router to up to ca. 15 people (depending on the demand your materials place
 on the machine).
 
 ### Basic
