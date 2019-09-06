@@ -86,7 +86,12 @@ docker-compose up -d --build
 The more brutal way of doing this is:
 
 1. Remove all running containers: `docker rm -f $(docker ps -aq)`
+
 2. Remove all existing images: 
-   `docker image ls`
-   `docker image rm -f <image id>`
+   
+   ```bash
+   docker image ls
+   docker image rm -f <image id>
+   ```
+   
 3. `sudo rm -rf ./custom/home/*`
