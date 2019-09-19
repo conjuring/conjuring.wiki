@@ -39,6 +39,8 @@ Results from *basic* tests:
 
 #### Notes:
 
+- Not at all clear that you can import customer Dockerfiles by changing the base.Dockerfile in /custom/.
+
 - `conjuring` sets up the data for each user under `custom/home`. This is good because, if the container needs to be restarted, the data are still there. However, on re-building, this may cause issues (e.g. if a new item is placed on `custom/home_default`, it will not propagate to already created user folders). Be attentive
 
 - Killing all conjuring images and containers:
