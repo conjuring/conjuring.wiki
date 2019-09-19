@@ -67,7 +67,7 @@ cd custom/home_default/
 git init .
 git remote add -t \* -f origin https://github.com/rsbivand/ectqg19-workshop.git
 git checkout master 
-
+cd ..
 docker-compose up -d --build
 ```
 
@@ -76,22 +76,22 @@ docker-compose up -d --build
 1. Delete all user dirs in custom/home
    `sudo rm -rf ./custom/home/*`
 2. Repull from git into custom/home_default
-   `cd ./custom/home_default/ && git pull`
-3. When doing a refresh, we need to destroy the *final* container and image that were built in the previous run. So `conjuring.core` and `conjuring.base`normally don't need to be rebuilt (if you need do this then you'll need to run the commands below without `.latest`):
-   1. To kill the container:
-      `docker ps -aqf "name=conjuring" --format="{{.Image}} {{.Names}} {{.ID}}" | grep "conjuring.latest" | cut -d' ' -f3 | xargs docker rm -f`
+   `cd ./custom/home_default/ && git pull && cd ../..`
+3. When doing a refresh, we need to destroy the *final* image (and container) that were built in the previous run. So `conjuring.core` and `conjuring.base` normally don't need to be rebuilt (if you need do this then you'll need to run the commands below without `.latest`):
+   1. To destroy the container:
+      `docker-compose rm -sf conjuring`
    2. To destroy the image:
       `docker images --format="{{.Repository}} {{.Tag}} {{.ID}}" | grep "conjuring.latest" | cut -d' ' -f3 | xargs docker rmi`
 
 The more brutal way of doing this is:
 
-1. Remove all running containers: `docker rm -f $(docker ps -aq)`
+1. Remove all running containers: `docker-compose down`
 
 2. Remove all existing images: 
    
    ```bash
-   docker image ls
-   docker image rm -f <image id>
+   docker images
+   docker rmi -f <image id>
    ```
    
 3. `sudo rm -rf ./custom/home/*`
